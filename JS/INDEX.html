@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="JS Store: tienda de celulares con iPhone, Samsung, Xiaomi y Tecno en Cochabamba." />
+  <meta property="og:title" content="JS Store – Tienda de Celulares" />
+  <meta property="og:description" content="Descubre los mejores celulares nuevos y garantizados en Cochabamba." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="../IMG/loguito.png" />
+  <title>JS Store – Tienda de Celulares</title>
+  <link rel="stylesheet" href="../CSS/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- Archivo principal del sitio: aquí vive la estructura visible de la landing page -->
+
+  <!-- ═══════════ NAVBAR ═══════════ -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <img src="../IMG/logo.png" alt="JS Store" class="logo-image" />
+        <span class="logo-js">JS</span><span class="logo-store"> STORE</span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="#marcas">Marcas</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg-shapes">
+      <div class="shape s1"></div>
+      <div class="shape s2"></div>
+      <div class="shape s3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-copy">
+        <p class="hero-tagline">✦ La mejor tecnología al mejor precio</p>
+        <h1 class="hero-title">Tu próximo celular<br/><span>te espera aquí</span></h1>
+        <p class="hero-sub">iPhone · Samsung · Xiaomi · Tecno<br/>Equipos nuevos, garantizados y con soporte local.</p>
+        <div class="hero-btns">
+          <a href="#catalogo" class="btn btn-primary">Ver Catálogo</a>
+          <a href="#contacto" class="btn btn-outline">Contáctanos</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-phone-display">
+      <img src="../IMG/loguito.png" alt="JS Store" class="hero-phone-image" />
+    </div>
+  </section>
+
+  <!-- ═══════════ MARCAS ═══════════ -->
+  <section class="brands" id="marcas">
+    <div class="section-container">
+      <p class="section-label">Nuestras marcas</p>
+      <h2 class="section-title">Trabajamos con los mejores</h2>
+      <div class="brands-grid">
+        <div class="brand-card" data-brand="iphone">
+          <div class="brand-icon"><i class="fa-brands fa-apple"></i></div>
+          <span>iPhone</span>
+        </div>
+        <div class="brand-card" data-brand="samsung">
+          <div class="brand-icon"><i class="fa-solid fa-s"></i></div>
+          <span>Samsung</span>
+        </div>
+        <div class="brand-card" data-brand="xiaomi">
+          <div class="brand-icon"><i class="fa-solid fa-x"></i></div>
+          <span>Xiaomi</span>
+        </div>
+        <div class="brand-card" data-brand="tecno">
+          <div class="brand-icon"><i class="fa-solid fa-t"></i></div>
+          <span>Tecno</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ CATÁLOGO ═══════════ -->
+  <section class="catalog" id="catalogo">
+    <div class="section-container">
+      <p class="section-label">Lo que tenemos para ti</p>
+      <h2 class="section-title">Catálogo de Productos</h2>
+
+      <!-- FILTROS -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="iphone">iPhone</button>
+        <button class="filter-btn" data-filter="samsung">Samsung</button>
+        <button class="filter-btn" data-filter="xiaomi">Xiaomi</button>
+        <button class="filter-btn" data-filter="tecno">Tecno</button>
+      </div>
+
+      <!-- ── BUSCADOR (agregado con JS) ── -->
+      <!-- El input está en el HTML, pero toda su lógica vive en el <script> de abajo -->
+      <div class="search-wrapper">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input
+          type="text"
+          id="buscador"
+          class="search-input"
+          placeholder="Buscar celular... ej: Samsung, 256GB, plegable"
+        />
+        <!-- Muestra cuántos productos coinciden; JS lo actualiza en tiempo real -->
+        <span id="contadorResultados" class="search-counter"></span>
+      </div>
+
+      <!-- PRODUCTOS: aquí se muestran las tarjetas del catálogo -->
+      <div class="products-grid" id="productsGrid">
+
+        <!-- iPhone -->
+        <div class="product-card" data-category="iphone">
+          <div class="product-badge">Nuevo</div>
+          <div class="product-img iphone-bg">
+            <img src="../IMG/16promax.jpg" alt="iPhone 16 Pro Max" loading="lazy" />
+        </div>
+          <div class="product-info">
+            <span class="brand-tag apple">iPhone</span>
+            <h3>iPhone 16 Pro Max</h3>
+            <p>256GB · Titanio Natural · Chip A18 Pro</p>
+            <div class="product-price">Bs. 8,500</div>
+            <a href="#contacto" class="btn-card">Consultar</a>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="iphone">
+          <div class="product-img iphone-bg">
+            <img src="../IMG/iphone%2015.avif" alt="iPhone 15" loading="lazy" />
+        </div>
+          <div class="product-info">
+            <span class="brand-tag apple">iPhone</span>
+            <h3>iPhone 15</h3>
+            <p>128GB · Negro · Chip A16 Bionic</p>
+            <div class="product-price">Bs. 6,200</div>
+            <a href="#contacto" class="btn-card">Consultar</a>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="iphone">
+          <div class="product-img iphone-bg">
+            <img src="../IMG/14plusall.jpg" alt="iPhone 14 Plus" loading="lazy" />
+        </div>
+          <div class="product-info">
+            <span class="brand-tag apple">iPhone</span>
+            <h3>iPhone 14 Plus</h3>
+            <p>128GB · Azul medianoche</p>
+            <div class="product-price">Bs. 5,400</div>
+            <a href="#contacto" class="btn-card">Consultar</a>
+          </div>
+        </div>
+
+        <!-- Samsung -->
+        <div class="product-card" data-category="samsung">
+          <div class="product-badge">Top Ventas</div>
+          <div class="product-img samsung-bg">
+            <img src="../IMG/s24ultra.webp" alt="Galaxy S24 Ultra" loading="lazy" />
+        </div>
+          <div class="product-info">
+            <span class="brand-tag samsung">Samsung</span>
+            <h3>Galaxy S24 Ultra</h3>
+            <p>256GB · Titanio · S Pen incluido</p>
+            <div class="product-price">Bs. 7,800</div>
+            <a href="#contacto" class="btn-card">Consultar</a>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="samsung">
+          <div class="product-img samsung-bg">
+            <img src="../IMG/Galaxy-A55-1.jpg" alt="Galaxy A55" loading="lazy" />
+        </div>
+          <div class="product-info">
+            <span class="brand-tag samsung">Samsung</span>
+            <h3>Galaxy A55</h3>
+            <p>128GB · Azul hielo · 50MP</p>
+            <div class="product-price">Bs. 2,900</div>
+            <a href="#contacto" class="btn-card">Consultar</a>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="samsung">
+          <div class="product-img samsung-bg">
+            <img src="../IMG/Galaxy-Z-Fold-6.jpg" alt="Galaxy Z Fold 6" loading="lazy" />
+        </div>
+          <div class="product-info">
+            <span class="brand-tag samsung">Samsung</span>
+            <h3>Galaxy Z Fold 6</h3>
+            <p>256GB · Plegable · Navy</p>
+            <div class="product-price">Bs. 9,200</div>
+            <a href="#contacto" class="btn-card">Consultar</a>
+          </div>
+        </div>
+
+        <!-- Xiaomi -->
+        <div class="product-card" data-category="xiaomi">
+          <div class="product-badge">Oferta</div>
+          <div class="product-img xiaomi-bg">
+            <img src="../IMG/xiaomi14pro.jpeg" alt="Xiaomi 14 Pro" loading="lazy" />
+        </div>
+          <div class="product-info">
+            <span class="brand-tag xiaomi">Xiaomi</span>
+            <h3>Xiaomi 14 Pro</h3>
+            <p>512GB · Leica Camera · Snapdragon 8 Gen 3</p>
+            <div class="product-price">Bs. 5,100</div>
+            <a href="#contacto" class="btn-card">Consultar</a>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="xiaomi">
+          <div class="product-img xiaomi-bg">
+            <img src="../IMG/redminote13pro.jpg" alt="Redmi Note 13 Pro" loading="lazy" />
+        </div>
+          <div class="product-info">
+            <span class="brand-tag xiaomi">Xiaomi</span>
+            <h3>Redmi Note 13 Pro</h3>
+            <p>256GB · 200MP · Carga 67W</p>
+            <div class="product-price">Bs. 2,100</div>
+            <a href="#contacto" class="btn-card">Consultar</a>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="xiaomi">
+          <div class="product-img xiaomi-bg">
+            <img src="../IMG/x6pro.jpeg" alt="POCO X6 Pro" loading="lazy" />
+        </div>
+          <div class="product-info">
+            <span class="brand-tag xiaomi">Xiaomi</span>
+            <h3>POCO X6 Pro</h3>
+            <p>256GB · Gaming · 120Hz AMOLED</p>
+            <div class="product-price">Bs. 2,600</div>
+            <a href="#contacto" class="btn-card">Consultar</a>
+          </div>
+        </div>
+
+        <!-- Tecno -->
+        <div class="product-card" data-category="tecno">
+          <div class="product-badge">Económico</div>
+          <div class="product-img tecno-bg">
+            <img src="../IMG/tecno20pro.jpg" alt="Tecno Spark 20 Pro" loading="lazy" />
+        </div>
+          <div class="product-info">
+            <span class="brand-tag tecno">Tecno</span>
+            <h3>Tecno Spark 20 Pro</h3>
+            <p>256GB · 108MP · Batería 5000mAh</p>
+            <div class="product-price">Bs. 1,450</div>
+            <a href="#contacto" class="btn-card">Consultar</a>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="tecno">
+          <div class="product-img tecno-bg">
+            <img src="../IMG/tecnophantonVfold.jpg" alt="Tecno Phantom V Fold" loading="lazy" />
+        </div>
+          <div class="product-info">
+            <span class="brand-tag tecno">Tecno</span>
+            <h3>Tecno Phantom V Fold</h3>
+            <p>256GB · Plegable · AMOLED</p>
+            <div class="product-price">Bs. 4,200</div>
+            <a href="#contacto" class="btn-card">Consultar</a>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="tecno">
+          <div class="product-img tecno-bg">
+            <img src="../IMG/The-CAMON-30.jpg" alt="Tecno Camon 30 Pro" loading="lazy" />
+        </div>
+          <div class="product-info">
+            <span class="brand-tag tecno">Tecno</span>
+            <h3>Tecno Camon 30 Pro</h3>
+            <p>128GB · 50MP OIS · 5G</p>
+            <div class="product-price">Bs. 1,750</div>
+            <a href="#contacto" class="btn-card">Consultar</a>
+          </div>
+        </div>
+
+      </div><!-- /products-grid -->
+    </div>
+  </section>
+
+  <!-- ═══════════ UBICACIÓN ═══════════ -->
+  <section class="location" id="ubicacion">
+    <div class="section-container loc-grid">
+      <div class="loc-info">
+        <p class="section-label">¿Dónde encontrarnos?</p>
+        <h2 class="section-title">Nuestra Ubicación</h2>
+        <div class="loc-detail">
+          <div class="loc-item">
+            <div class="loc-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <strong>Dirección</strong>
+              <p>Niples Importadora JS<br/>Cochabamba, Bolivia</p>
+            </div>
+          </div>
+          <div class="loc-item">
+            <div class="loc-icon"><i class="fa-solid fa-clock"></i></div>
+            <div>
+              <strong>Horario</strong>
+              <p>Lun – Vie: 9:00 AM – 7:00 PM<br/>Sáb: 9:00 AM – 5:00 PM</p>
+            </div>
+          </div>
+          <div class="loc-item">
+            <div class="loc-icon"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <strong>Teléfono / WhatsApp</strong>
+              <p>+591 62659388<br/>
+            </div>
+          </div>
+        </div>
+        <a href="https://wa.me/59162659388" target="_blank" class="btn btn-primary" style="margin-top:1.5rem;">
+          <i class="fa-brands fa-whatsapp"></i> Escribir por WhatsApp
+        </a>
+      </div>
+      <div class="loc-map">
+        <div class="map-placeholder">
+          <iframe
+            src="https://www.google.com/maps?q=-17.3975701,-66.1625264&z=17&output=embed"
+            width="100%" height="100%" style="border:0;" allowfullscreen=""
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ CONTACTO ═══════════ -->
+  <section class="contact" id="contacto">
+    <div class="section-container">
+      <p class="section-label">¿Tienes preguntas?</p>
+      <h2 class="section-title">Contáctanos</h2>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <i class="fa-brands fa-whatsapp"></i>
+          <h4>WhatsApp</h4>
+          <p>+591 62659388</p>
+          <a href="https://wa.me/59162659388" target="_blank">Chatear ahora</a>
+        </div>
+        <div class="contact-card">
+          <i class="fa-brands fa-instagram"></i>
+          <h4>Instagram</h4>
+          <p>@js_store_f</p>
+          <a href="https://www.instagram.com/js_store_f?igsh=MTk3cnczYTliMjBoag==" target="_blank">Ver perfil</a>
+        </div>
+        <div class="contact-card">
+          <i class="fa-brands fa-facebook"></i>
+          <h4>Facebook</h4>
+          <p>/JSStoreCelulares</p>
+          <a href="https://facebook.com" target="_blank">Ver página</a>
+        </div>
+        <div class="contact-card">
+          <i class="fa-brands fa-tiktok"></i>
+          <h4>TikTok</h4>
+          <p>@jsstore</p>
+          <a href="https://tiktok.com/@_jsstoreee" target="_blank">Ver perfil</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="logo">
+          <img src="../IMG/logo.png" alt="JS Store" class="logo-image" />
+          <span class="logo-js">JS</span><span class="logo-store"> STORE</span>
+        </div>
+        <p>Tu tienda de confianza para celulares de las mejores marcas. Cochabamba, Bolivia.</p>
+      </div>
+      <div class="footer-links">
+        <h5>Navegación</h5>
+        <a href="#inicio">Inicio</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <div class="footer-links">
+        <h5>Marcas</h5>
+        <a href="#">iPhone</a>
+        <a href="#">Samsung</a>
+        <a href="#">Xiaomi</a>
+        <a href="#">Tecno</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 JS Store — Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ── BOTÓN VOLVER ARRIBA ── -->
+  <!-- Este botón está oculto por defecto; JS lo muestra cuando el usuario baja la página -->
+  <button id="btnArriba" class="btn-arriba" title="Volver arriba">
+    <i class="fa-solid fa-chevron-up"></i>
+  </button>
+
+  <!-- WHATSAPP FLOTANTE -->
+  <a href="https://wa.me/59162659388" class="whatsapp-float" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script>
+
+    // ════════════════════════════════════════════════════
+    //  1. MENÚ HAMBURGUESA
+    // ════════════════════════════════════════════════════
+    document.getElementById('hamburger').addEventListener('click', function() {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+
+    // ════════════════════════════════════════════════════
+    //  2. NAVBAR CON EFECTO AL HACER SCROLL
+
+    // ════════════════════════════════════════════════════ 
+    window.addEventListener('scroll', function() {
+      var nav = document.querySelector('.navbar');
+      nav.style.background = window.scrollY > 30
+        ? 'rgba(10,10,15,0.97)'
+        : 'rgba(10,10,15,0.85)';
+    });
+
+
+    // ════════════════════════════════════════════════════
+    //  3. FILTRO DE CATÁLOGO POR MARCA
+  
+    // ════════════════════════════════════════════════════
+    function filtrar(marca) {
+
+      // Marcar el botón activo y desmarcar los demás
+      document.querySelectorAll('.filter-btn').forEach(function(b) {
+        b.classList.toggle('active', b.getAttribute('data-filter') === marca);
+      });
+
+      
+      var visibles = 0; 
+      var indice = 0;   
+
+      document.querySelectorAll('.product-card').forEach(function(card) {
+        var cat = card.getAttribute('data-category');
+        var mostrar = (marca === 'all' || cat === marca);
+
+        if (mostrar) {
+          card.style.display = 'block';
+
+          
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(20px)';
+
+          // setTimeout retrasa la animación según la posición de la tarjeta
+          ;(function(c, delay) {
+            setTimeout(function() {
+              c.style.transition = 'opacity .4s ease, transform .4s ease';
+              c.style.opacity   = '1';
+              c.style.transform = 'translateY(0)';
+            }, delay);
+          })(card, indice * 80);
+
+          indice++;
+          visibles++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      
+      var contador = document.getElementById('contadorResultados');
+      contador.textContent = visibles + (visibles === 1 ? ' producto' : ' productos');
+    }
+
+   
+    document.querySelectorAll('.filter-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        
+        document.getElementById('buscador').value = '';
+        filtrar(this.getAttribute('data-filter'));
+      });
+    });
+
+    
+    document.querySelectorAll('.brand-card').forEach(function(bc) {
+      bc.addEventListener('click', function() {
+        var brand = this.getAttribute('data-brand');
+        document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(function() { filtrar(brand); }, 700);
+      });
+    });
+
+    
+    filtrar('all');
+
+
+    // ════════════════════════════════════════════════════
+    //  4. BUSCADOR EN TIEMPO REAL
+   
+    // ════════════════════════════════════════════════════
+    document.getElementById('buscador').addEventListener('input', function() {
+      
+      var texto = this.value.toLowerCase().trim();
+
+      
+      document.querySelectorAll('.filter-btn').forEach(function(b) {
+        b.classList.remove('active');
+      });
+      document.querySelector('[data-filter="all"]').classList.add('active');
+
+      var visibles = 0;
+      document.querySelectorAll('.product-card').forEach(function(card) {
+        
+        var contenido = card.innerText.toLowerCase();
+
+        
+        if (texto === '' || contenido.includes(texto)) {
+          card.style.display = 'block';
+          visibles++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      // Actualizar el contador con los resultados del buscador
+      var contador = document.getElementById('contadorResultados');
+      if (texto === '') {
+        contador.textContent = visibles + ' productos';
+      } else {
+        contador.textContent = visibles + (visibles === 1 ? ' resultado' : ' resultados') + ' para "' + this.value.trim() + '"';
+      }
+    });
+
+
+    // ════════════════════════════════════════════════════
+    //  5. BOTÓN "VOLVER ARRIBA"
+    // ════════════════════════════════════════════════════
+    var btnArriba = document.getElementById('btnArriba');
+
+    // Mostrar u ocultar el botón según la posición del scroll
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 400) {
+        btnArriba.classList.add('visible'); // el CSS lo hace aparecer con una transición
+      } else {
+        btnArriba.classList.remove('visible');
+      }
+    });
+
+    
+    btnArriba.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+
+    // ════════════════════════════════════════════════════
+    //  6. ANIMACIÓN AL ENTRAR EN PANTALLA
+  
+    // ════════════════════════════════════════════════════
+
+  
+    var observador = new IntersectionObserver(function(entradas) {
+      entradas.forEach(function(entrada) {
+        if (entrada.isIntersecting) {
+          // El elemento entró en pantalla → agregarle la clase que dispara la animación CSS
+          entrada.target.classList.add('visible');
+          // Dejar de observarlo para no repetir la animación
+          observador.unobserve(entrada.target);
+        }
+      });
+    }, {
+      threshold: 0.12 // activar cuando el 12% del elemento ya sea visible
+    });
+
+    
+    document.querySelectorAll('.product-card').forEach(function(card) {
+      card.classList.add('animate-card'); 
+      observador.observe(card);           
+    });
+
+
+    // ════════════════════════════════════════════════════
+    //  7. AÑO DINÁMICO EN EL FOOTER
+  
+    // ════════════════════════════════════════════════════
+    var yearEl = document.querySelector('.footer-bottom p');
+    if (yearEl) {
+      yearEl.textContent = '© ' + new Date().getFullYear() + ' JS Store — Todos los derechos reservados.';
+    }
+
+    // ════════════════════════════════════════════════════
+    //  8. EFECTO DE INCLINACIÓN (TILT) CON EL MOUSE
+
+    // ════════════════════════════════════════════════════
+    document.querySelectorAll('.product-card').forEach(function(card) {
+
+      card.addEventListener('mousemove', function(e) {
+        // Obtener el tamaño y posición de la tarjeta en pantalla
+        var rect   = card.getBoundingClientRect();
+
+        // Calcular qué tan centrado está el mouse (valor entre -0.5 y 0.5)
+        var centroX = (e.clientX - rect.left) / rect.width  - 0.5;
+        var centroY = (e.clientY - rect.top)  / rect.height - 0.5;
+
+        
+        var rotX =  centroY * -10; 
+        var rotY =  centroX *  10; 
+
+        
+        card.style.transform =
+          'perspective(600px) rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg) translateY(-10px) scale(1.02)';
+      });
+
+      
+      card.addEventListener('mouseleave', function() {
+        card.style.transform = '';
+      });
+    });
+
+  </script>
+</body>
+</html>

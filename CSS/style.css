@@ -1,0 +1,623 @@
+/* ══════════════════════════════════════════
+   JS STORE – style.css
+   Carpeta: css/style.css
+   Este archivo define la apariencia visual del sitio: colores, tipografías, layout y efectos.
+══════════════════════════════════════════ */
+
+/* ── Variables ── */
+:root {
+  --bg:         #0a0a0f;
+  --bg2:        #111118;
+  --bg3:        #18181f;
+  --accent:     #f5a623;
+  --accent2:    #ff6b35;
+  --white:      #ffffff;
+  --gray:       #8888a0;
+  --gray-light: #c0c0d0;
+  --card-bg:    #16161e;
+  --border:     rgba(255,255,255,0.07);
+
+  --apple:      #a0a0a8;
+  --samsung:    #1428a0;
+  --xiaomi:     #ff6900;
+  --tecno:      #00b4aa;
+
+  --font-head:  'Syne', sans-serif;
+  --font-body:  'DM Sans', sans-serif;
+  --radius:     16px;
+  --radius-sm:  10px;
+  --shadow:     0 8px 40px rgba(0,0,0,0.4);
+  --trans:      all 0.3s ease;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+
+/* ── NAVBAR ── */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(10,10,15,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-container {
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 70px;
+}
+.logo { font-family: var(--font-head); font-size: 1.6rem; font-weight: 800; display: flex; align-items: center; gap: .5rem; }
+.logo-image {
+  height: 34px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+.logo-icon { flex-shrink: 0; border-radius: 8px; }
+.logo-js { color: var(--accent); }
+.logo-store { color: var(--white); }
+
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a {
+  font-size: .9rem; font-weight: 500; color: var(--gray-light);
+  transition: var(--trans); letter-spacing: .03em;
+}
+.nav-links a:hover { color: var(--accent); }
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px; cursor: pointer;
+}
+.hamburger span {
+  width: 25px; height: 2px; background: var(--white);
+  border-radius: 2px; transition: var(--trans);
+}
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .75rem 1.8rem;
+  border-radius: 50px; font-family: var(--font-body);
+  font-weight: 600; font-size: .95rem; cursor: pointer;
+  transition: var(--trans); border: none;
+}
+.btn-primary {
+  background: var(--accent); color: #000;
+}
+.btn-primary:hover { background: var(--accent2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,166,35,.35); }
+.btn-outline {
+  background: transparent; color: var(--white);
+  border: 2px solid rgba(255,255,255,.3);
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── SECTION HELPERS ── */
+.section-container { max-width: 1200px; margin: 0 auto; padding: 5rem 1.5rem; }
+.section-label {
+  font-size: .8rem; font-weight: 700; letter-spacing: .15em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: .6rem;
+}
+.section-title {
+  font-family: var(--font-head); font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800; margin-bottom: 2.5rem; line-height: 1.2;
+}
+
+/* ═══════════ HERO ═══════════ */
+.hero {
+  min-height: 100vh; padding-top: 70px;
+  display: flex; align-items: center; justify-content: flex-start;
+  padding-left: clamp(2rem, 8vw, 10rem);
+  position: relative; overflow: hidden;
+  background: radial-gradient(ellipse at 70% 50%, rgba(245,166,35,.08) 0%, transparent 60%),
+              radial-gradient(ellipse at 20% 80%, rgba(255,107,53,.07) 0%, transparent 55%),
+              var(--bg);
+}
+
+/* Shapes decorativas */
+.hero-bg-shapes { position: absolute; inset: 0; pointer-events: none; }
+.shape {
+  position: absolute; border-radius: 50%;
+  filter: blur(80px); opacity: .15;
+}
+.s1 { width: 600px; height: 600px; background: var(--accent); top: -200px; right: -100px; }
+.s2 { width: 400px; height: 400px; background: var(--accent2); bottom: -100px; left: -80px; }
+.s3 { width: 300px; height: 300px; background: #a044ff; top: 40%; left: 30%; }
+
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 760px; padding: 2rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  max-width: 600px;
+}
+.hero-brand-lockup {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: .45rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(12,12,18,0.6);
+  backdrop-filter: blur(6px);
+  flex-shrink: 0;
+}
+.hero-logo {
+  height: 34px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+.hero-tagline {
+  font-size: .85rem; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;
+}
+.hero-title {
+  font-family: var(--font-head); font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 800; line-height: 1.1; margin-bottom: 1.2rem;
+}
+.hero-title span { color: var(--accent); }
+.hero-sub { color: var(--gray-light); font-size: 1.05rem; margin-bottom: 2rem; line-height: 1.7; }
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+/* Imagen decorativa del hero */
+.hero-phone-display {
+  position: absolute; right: 8%; top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.hero-phone-image {
+  width: 360px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 28px;
+  box-shadow: 0 0 60px rgba(245,166,35,.18);
+  opacity: .9;
+}
+
+/* ═══════════ BRANDS ═══════════ */
+.brands { background: var(--bg2); }
+.brands .section-container { padding: 4rem 1.5rem; text-align: center; }
+.brands-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  max-width: 900px; margin: 0 auto;
+}
+.brand-card {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 2.5rem 1rem;
+  display: flex; flex-direction: column; align-items: center; gap: .8rem;
+  cursor: pointer; transition: var(--trans);
+}
+.brand-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 30px rgba(245,166,35,.15);
+}
+.brand-icon {
+  width: 64px; height: 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; background: rgba(255,255,255,.06);
+  transition: var(--trans);
+}
+.brand-card[data-brand="iphone"] .brand-icon { color: var(--apple); }
+.brand-card[data-brand="samsung"] .brand-icon { color: #6ab0ff; }
+.brand-card[data-brand="xiaomi"] .brand-icon { color: var(--xiaomi); }
+.brand-card[data-brand="tecno"] .brand-icon { color: var(--tecno); }
+.brand-card span { font-family: var(--font-head); font-weight: 700; font-size: 1rem; }
+
+/* ═══════════ CATALOG ═══════════ */
+.catalog { background: var(--bg); }
+
+/* Filter Bar */
+.filter-bar {
+  display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2.5rem;
+}
+.filter-btn {
+  padding: .5rem 1.3rem; border-radius: 50px; cursor: pointer;
+  font-family: var(--font-body); font-weight: 600; font-size: .85rem;
+  background: var(--bg3); color: var(--gray-light);
+  border: 1px solid var(--border); transition: var(--trans);
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--accent); color: #000; border-color: var(--accent);
+}
+
+/* Products Grid */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ── Tarjeta principal ── */
+/* cursor pointer indica que es interactiva */
+.product-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  /* transición más larga y suave para que el movimiento se vea bien */
+  transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+
+/* Al pasar el mouse: sube más, borde naranja y sombra más intensa */
+.product-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  border-color: rgba(245,166,35,.6);
+  box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 0 30px rgba(245,166,35,.12);
+}
+
+/* ── Efecto de brillo que cruza la tarjeta al hacer hover ──
+   Es un pseudo-elemento (::before) posicionado encima de la tarjeta.
+   Empieza fuera de la tarjeta (izquierda) y se desliza hacia la derecha. */
+.product-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255,255,255,0.07) 50%,
+    transparent 100%
+  );
+  z-index: 3;
+  /* sin transición por defecto */
+  transition: left .55s ease;
+  pointer-events: none; /* no interfiere con los clics */
+}
+/* Al hacer hover, el brillo se desliza de izquierda a derecha */
+.product-card:hover::before {
+  left: 140%;
+}
+/* filtro manejado por JS con style.display */
+
+.product-badge {
+  position: absolute; top: 1rem; left: 1rem; z-index: 2;
+  background: var(--accent); color: #000;
+  padding: .25rem .75rem; border-radius: 50px;
+  font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+}
+
+/* ── Contenedor de imagen ── */
+.product-img {
+  height: 180px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5rem;
+  position: relative;
+  overflow: hidden; /* necesario para que el zoom no desborde */
+}
+
+/* ── Zoom de la imagen al hacer hover en la tarjeta ──
+   La imagen escala desde 1 a 1.1 con una transición suave.
+   overflow:hidden en .product-img recorta el exceso. */
+.product-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform .5s ease; /* animación de zoom */
+}
+.product-card:hover .product-img img {
+  transform: scale(1.1); /* zoom del 10% al pasar el mouse */
+}
+
+/* ── Overlay oscuro con botón "Consultar" que sube desde abajo ──
+   Está posicionado encima de la imagen pero empieza fuera (translateY 100%).
+   Al hacer hover en la tarjeta, baja a su posición original (translateY 0). */
+.product-img-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 100%;
+  background: rgba(0,0,0,.55);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 1rem;
+  /* empieza invisible y debajo */
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity .35s ease, transform .35s ease;
+  z-index: 2;
+}
+.product-card:hover .product-img-overlay {
+  opacity: 1;
+  transform: translateY(0); /* sube a su posición */
+}
+.overlay-btn {
+  background: var(--accent);
+  color: #000;
+  font-weight: 700;
+  font-size: .82rem;
+  padding: .5rem 1.4rem;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: background .2s ease, transform .2s ease;
+  white-space: nowrap;
+}
+.overlay-btn:hover {
+  background: var(--accent2);
+  transform: scale(1.05);
+}
+
+.iphone-bg  { background: linear-gradient(135deg, #1a1a22, #2d2d3a); color: var(--apple); }
+.samsung-bg { background: linear-gradient(135deg, #0d1a4a, #1428a0); color: #6ab0ff; }
+.xiaomi-bg  { background: linear-gradient(135deg, #2a1500, #ff6900); color: #fff; }
+.tecno-bg   { background: linear-gradient(135deg, #00312e, #00b4aa); color: #fff; }
+
+.product-info { padding: 1.2rem 1.4rem 1.4rem; }
+
+.brand-tag {
+  display: inline-block; padding: .2rem .7rem;
+  border-radius: 50px; font-size: .72rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .07em; margin-bottom: .6rem;
+}
+.brand-tag.apple   { background: rgba(160,160,168,.15); color: var(--apple); }
+.brand-tag.samsung { background: rgba(100,150,255,.15); color: #6ab0ff; }
+.brand-tag.xiaomi  { background: rgba(255,105,0,.15);  color: var(--xiaomi); }
+.brand-tag.tecno   { background: rgba(0,180,170,.15);  color: var(--tecno); }
+
+.product-info h3 {
+  font-family: var(--font-head); font-size: 1.05rem;
+  font-weight: 700; margin-bottom: .3rem;
+}
+.product-info p { font-size: .82rem; color: var(--gray); margin-bottom: .9rem; }
+
+/* ── Precio con animación de pulso ──
+   @keyframes define el movimiento: el precio crece un poco y vuelve.
+   "animation" lo aplica de forma continua y suave. */
+@keyframes pulsePrecio {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.06); }
+}
+.product-price {
+  font-family: var(--font-head); font-size: 1.25rem;
+  font-weight: 800; color: var(--accent); margin-bottom: 1rem;
+  display: inline-block; /* necesario para que transform funcione */
+}
+/* El pulso arranca solo cuando el mouse está sobre la tarjeta */
+.product-card:hover .product-price {
+  animation: pulsePrecio 1s ease-in-out infinite;
+}
+
+.btn-card {
+  display: block; width: 100%; text-align: center;
+  padding: .6rem; border-radius: var(--radius-sm);
+  background: rgba(245,166,35,.1); color: var(--accent);
+  font-weight: 600; font-size: .88rem;
+  border: 1px solid rgba(245,166,35,.25);
+  transition: var(--trans);
+}
+.btn-card:hover { background: var(--accent); color: #000; }
+
+
+/* ═══════════ UBICACIÓN ═══════════ */
+.location { background: var(--bg2); }
+.loc-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center;
+}
+.loc-detail { display: flex; flex-direction: column; gap: 1.2rem; }
+.loc-item {
+  display: flex; gap: 1rem; align-items: flex-start;
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 1rem 1.2rem;
+}
+.loc-icon {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: rgba(245,166,35,.15); color: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0;
+}
+.loc-item strong { display: block; font-weight: 700; margin-bottom: .2rem; }
+.loc-item p { font-size: .88rem; color: var(--gray-light); }
+
+.loc-map { height: 380px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+.map-placeholder { width: 100%; height: 100%; }
+.map-placeholder iframe { border-radius: var(--radius); }
+
+/* ═══════════ CONTACTO ═══════════ */
+.contact { background: var(--bg); }
+.contact-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+.contact-card {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 2rem 1.5rem;
+  text-align: center; transition: var(--trans);
+}
+.contact-card:hover {
+  border-color: var(--accent); transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(245,166,35,.12);
+}
+.contact-card i {
+  font-size: 2rem; margin-bottom: .8rem; display: block;
+  color: var(--accent);
+}
+.contact-card h4 { font-family: var(--font-head); font-size: 1rem; font-weight: 700; margin-bottom: .4rem; }
+.contact-card p { font-size: .85rem; color: var(--gray); margin-bottom: 1rem; }
+.contact-card a {
+  font-size: .85rem; font-weight: 600; color: var(--accent);
+  border-bottom: 1px solid rgba(245,166,35,.3); padding-bottom: 2px;
+  transition: var(--trans);
+}
+.contact-card a:hover { color: var(--accent2); border-color: var(--accent2); }
+
+/* ═══════════ FOOTER ═══════════ */
+.footer {
+  background: #06060a; border-top: 1px solid var(--border);
+}
+.footer-container {
+  max-width: 1200px; margin: 0 auto;
+  padding: 3.5rem 1.5rem 2rem;
+  display: grid; grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
+}
+.footer-brand .logo { margin-bottom: .8rem; }
+.footer-brand p { font-size: .85rem; color: var(--gray); line-height: 1.7; max-width: 260px; }
+.footer-links h5 {
+  font-family: var(--font-head); font-weight: 700;
+  color: var(--accent); margin-bottom: 1rem;
+  text-transform: uppercase; letter-spacing: .08em; font-size: .8rem;
+}
+.footer-links a {
+  display: block; font-size: .88rem; color: var(--gray);
+  margin-bottom: .5rem; transition: var(--trans);
+}
+.footer-links a:hover { color: var(--white); }
+.footer-bottom {
+  text-align: center;
+  padding: 1.2rem; border-top: 1px solid var(--border);
+  font-size: .8rem; color: var(--gray);
+}
+
+/* ── WhatsApp Float ── */
+.whatsapp-float {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #25d366; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; box-shadow: 0 6px 24px rgba(37,211,102,.45);
+  transition: var(--trans);
+}
+.whatsapp-float:hover { transform: scale(1.1); background: #1db954; }
+
+/* ═══════════ RESPONSIVE ═══════════ */
+@media (max-width: 900px) {
+  .brands-grid { grid-template-columns: repeat(2, 1fr); }
+  .loc-grid    { grid-template-columns: 1fr; gap: 2rem; }
+  .loc-map     { height: 280px; }
+  .footer-container { grid-template-columns: 1fr 1fr; }
+  .hero-phone-display { display: none; }
+}
+
+@media (max-width: 640px) {
+  .nav-links {
+    display: none; flex-direction: column; gap: 1.2rem;
+    position: absolute; top: 70px; left: 0; right: 0;
+    background: rgba(10,10,15,.97); padding: 2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-links.open { display: flex; }
+  .hamburger { display: flex; }
+
+  .brands-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-container { grid-template-columns: 1fr; gap: 2rem; }
+  .hero-btns { flex-direction: column; width: fit-content; }
+  .filter-bar { gap: .4rem; }
+  .filter-btn { font-size: .78rem; padding: .4rem 1rem; }
+}
+
+
+
+/* ════════════════════════════════════════════════════
+   ESTILOS PARA LAS MEJORAS DE JAVASCRIPT
+   Estos estilos son usados por el código JS del INDEX.html
+════════════════════════════════════════════════════ */
+
+/* ── Buscador en tiempo real ── */
+.search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 1.2rem 0 1.8rem;
+  max-width: 480px;
+}
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  color: var(--gray);
+  font-size: .9rem;
+  pointer-events: none; /* el ícono no bloquea los clics al input */
+}
+.search-input {
+  width: 100%;
+  padding: .7rem 1rem .7rem 2.6rem;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: .9rem;
+  outline: none;
+  transition: var(--trans);
+}
+.search-input::placeholder { color: var(--gray); }
+.search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(245,166,35,.15);
+}
+/* Contador de resultados que aparece a la derecha del input */
+.search-counter {
+  position: absolute;
+  right: 1rem;
+  font-size: .78rem;
+  color: var(--gray);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ── Botón volver arriba ── */
+.btn-arriba {
+  position: fixed;
+  bottom: 6rem;   /* justo arriba del botón de WhatsApp */
+  right: 2rem;
+  z-index: 998;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #000;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(245,166,35,.4);
+  /* Empieza invisible y desplazado hacia abajo */
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .3s ease, transform .3s ease;
+  pointer-events: none; /* no clickeable mientras está oculto */
+}
+/* JS agrega la clase "visible" cuando el usuario baja la página */
+.btn-arriba.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.btn-arriba:hover {
+  background: var(--accent2);
+  transform: translateY(-3px);
+}
+
+/* ── Animación de tarjetas al entrar en pantalla ── */
+/* Estado inicial: invisible y ligeramente desplazado hacia abajo */
+.product-card.animate-card {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .5s ease, transform .5s ease;
+}
+/* JS agrega "visible" cuando el IntersectionObserver detecta la tarjeta en pantalla */
+.product-card.animate-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
